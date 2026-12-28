@@ -1,0 +1,34 @@
+# 本地工具与运行时（体积大，可重新生成，不入库）
+build/asr-runtime/
+build/asr-model/
+build/voice-runtime/
+build/tts-runtime/
+build/aac3/
+build/aac_test/
+build/voice1/
+build/voice2/
+build/voice3/
+build/phon3/
+build/tts_phon/
+build/package/
+build/slice/
+build/mp3lib/
+build/dogtest/
+build/south.onnx
+build/south.json
+build/mespeak.tgz
+build/gen_audio.log
+# 构建中间产物（由 make_ui3.py / pack3.py 生成）
+build/ui.html
+build/ui2.html
+build/ui3.html
+build/app.js
+build/app2.js
+build/pack.py
+build/pack2.py
+build/check.cjs
+build/check2.cjs
+build/audio.json
+build/audio2.json
+# 系统文件
+.DS_Store
