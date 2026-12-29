@@ -67,7 +67,7 @@ def one_rep(a, hz, pad=0.08):
     return fade(out, hz, 22)
 
 # 1) 来自 Phonicademy 的音素
-PHONIC = ['a', 'ai', 'b', 'ch', 'd', 'e', 'ee', 'f', 'g', 'h', 'i', 'igh', 'j', 'k', 'l', 'm', 'n', 'ng', 'nk', 'oi', 'oo_long', 'ow', 'p', 'qu', 'r', 's', 'sh', 't', 'th', 'u', 'v', 'w', 'y', 'z']
+PHONIC = ['a', 'ai', 'b', 'ch', 'd', 'e', 'ee', 'f', 'g', 'h', 'i', 'igh', 'j', 'k', 'm', 'n', 'ng', 'nk', 'oi', 'oo_long', 'ow', 'p', 'qu', 'r', 's', 'sh', 't', 'th', 'u', 'v', 'w', 'y', 'z']
 # 已下载但键名不同
 ALIAS = {'oo_long': 'oo'}
 # 2) 从英式慢速朗读中截取的音素：key -> (源 wav, 起始秒, 结束秒, 最大增益)
@@ -101,6 +101,12 @@ for k in PHONIC:
 hz, a = read_wav('build/voice2/phon-o.wav')
 a = fade(norm(trim(a, hz, 0.02, 0.01), 25000, 2.5), hz, 10)
 write_wav(OUT / 'o.wav', hz, a); done.append(('o', len(a) / hz, 'slice dog'))
+
+# l：Phonicademy 的 /l/ 偏「暗 l」（舌根抬起，F2 仅约 700Hz，听感像「欧/乌」），
+# 换用 boringacademy.com 的「亮 l」示范音频（截取第一遍），F2 约 1050Hz，更接近 lip 开头的 l
+hz, a = read_wav('build/voice2/phon-l-light.wav')
+a = fade(norm(trim(a, hz, 0.012, 0.03), 25000, 2.5), hz, 12)
+write_wav(OUT / 'l.wav', hz, a); done.append(('l', len(a) / hz, 'boringacademy'))
 
 for k, (src, t0, t1, g) in SLICES.items():
     hz, a = read_wav(src)

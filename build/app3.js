@@ -1401,7 +1401,7 @@ function soundModal() {
       return '<button data-p="' + k + '">' + esc(PHON_LABEL[k] || k) + '<small>' + (ex ? esc(ex) : '&nbsp;') + '</small></button>';
     }).join('') + '</div>';
   });
-  html += '<p><small>点一点就能单独听这个声音。语音来源：Phonicademy — phonicademy.com（部分英式元音由英式朗读音频中截取）。每天学习时，背景里没有音乐干扰，听声音更清楚。</small></p>';
+  html += '<p><small>点一点就能单独听这个声音。语音来源：Phonicademy — phonicademy.com（部分英式元音由英式朗读音频中截取；/l/ 采用 boringacademy.com 的亮 l 示范音频）。每天学习时，背景里没有音乐干扰，听声音更清楚。</small></p>';
   openModal('声音小课堂', html);
   Array.prototype.forEach.call(el('body').querySelectorAll('[data-p]'), function (b) { b.onclick = function () { sayPhon(b.getAttribute('data-p')); }; });
 }
@@ -1456,7 +1456,7 @@ function parentPanel() {
   html += fc.length ? '<p>' + fc.map(function (x) { return (x.day === D ? '今天' : x.day === D + 1 ? '明天' : (x.day - D) + ' 天后') + '：' + x.n + ' 项'; }).join('　·　') + '</p>' : '<p>暂无到期的复习项。</p>';
   html += '<p><small>复习节奏：学会当天 → 第 1 天 → 第 3 天 → 第 7 天 → 第 14 天 → 第 30 天 → 第 60 天。答对会拉长间隔，答错会提前复习；答错不扣金币、不批评。</small></p>';
   /* 5 设置 */
-  html += '<h3>⚙️ 设置与说明</h3><p><small>· 每天 20～25 分钟，每周 5 天即可；周末不强制补课，积压的复习会自动排进下一次。<br>· 首页「📋 课程大纲」可以看到 ' + TOTAL + ' 天每天学什么，点任意一天就能从那一课开始。<br>· 每天的学习环节：① 宠物起床（先按遗忘曲线复习到期声音）② 学习今天的新声音 ③ 魔法合成（必须先听完每个声音才能合起来读）④ 拆音实验室（先数几个声音，再找对应字母）⑤ 听音拼写 ⑥ 听写小挑战（先写在本子上，再用屏幕键盘打出来检查）⑦ 宠物小老师 ⑧ 句子阅读 / 短文阅读（每个阶段末读一篇小短文，找一找、听写一句）⑨ 领取奖励（金币、徽章、全勤宝箱）。<br>· 每日单词 = 当天核心词 + 新声音的例词 + 到期复习词，首页可以点一点听发音；独立拼写只考「已学字母能拼出来」的词。<br>· 阅读继续按牛津树 L7～L8 原水平进行，可让孩子在书里找当天学的声音（声音侦探）。<br>· 语音：单词与句子为英式朗读合成语音；单独音素来自 Phonicademy — phonicademy.com，另有部分音素从英式朗读中截取。所有语音仅供本课程使用。<br>· 进度只保存在本机浏览器，清理浏览器数据会丢失进度。</small></p>';
+  html += '<h3>⚙️ 设置与说明</h3><p><small>· 每天 20～25 分钟，每周 5 天即可；周末不强制补课，积压的复习会自动排进下一次。<br>· 首页「📋 课程大纲」可以看到 ' + TOTAL + ' 天每天学什么，点任意一天就能从那一课开始。<br>· 每天的学习环节：① 宠物起床（先按遗忘曲线复习到期声音）② 学习今天的新声音 ③ 魔法合成（必须先听完每个声音才能合起来读）④ 拆音实验室（先数几个声音，再找对应字母）⑤ 听音拼写 ⑥ 听写小挑战（先写在本子上，再用屏幕键盘打出来检查）⑦ 宠物小老师 ⑧ 句子阅读 / 短文阅读（每个阶段末读一篇小短文，找一找、听写一句）⑨ 领取奖励（金币、徽章、全勤宝箱）。<br>· 每日单词 = 当天核心词 + 新声音的例词 + 到期复习词，首页可以点一点听发音；独立拼写只考「已学字母能拼出来」的词。<br>· 阅读继续按牛津树 L7～L8 原水平进行，可让孩子在书里找当天学的声音（声音侦探）。<br>· 语音：单词与句子为英式朗读合成语音；单独音素来自 Phonicademy — phonicademy.com，/l/ 取自 boringacademy.com，另有部分音素从英式朗读中截取。所有语音仅供本课程使用。<br>· 进度只保存在本机浏览器，清理浏览器数据会丢失进度。</small></p>';
   html += '<p><button class="soft" id="resetBtn">重置全部进度（需再次确认）</button></p>';
   openModal('家长手册', html);
   Array.prototype.forEach.call(el('body').querySelectorAll('[data-p]'), function (b) { b.onclick = function () { sayPhon(b.getAttribute('data-p')); }; });
