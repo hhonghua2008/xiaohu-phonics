@@ -5,8 +5,6 @@ build/voice-runtime/
 build/tts-runtime/
 build/aac3/
 build/aac_test/
-build/voice1/
-build/voice2/
 build/voice3/
 build/phon3/
 build/tts_phon/
